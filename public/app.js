@@ -227,11 +227,19 @@
     URL.revokeObjectURL(url);
   });
 
+  function toTSV(fixtures) {
+    const header = ['Universe', 'Address', 'Name', 'Fixture Type', 'Manufacturer', 'Channels'].join('\t');
+    const rows = fixtures.map(f =>
+      [f.universe, f.address, f.name, f.fixtureType, f.manufacturer, f.channels].join('\t')
+    );
+    return [header, ...rows].join('\n');
+  }
+
   copyBtn.addEventListener('click', () => {
-    const csv = toCSV(currentFixtures);
-    navigator.clipboard.writeText(csv).then(() => {
+    const tsv = toTSV(currentFixtures);
+    navigator.clipboard.writeText(tsv).then(() => {
       copyBtn.textContent = '✅ Copied!';
-      setTimeout(() => { copyBtn.textContent = '📋 Copy'; }, 2000);
+      setTimeout(() => { copyBtn.textContent = '📋 Copy to Sheets'; }, 2000);
     });
   });
 })();
